@@ -3,7 +3,7 @@ import React, { useState } from 'react'
 import { useExpenseStore } from '../store/AddExpenseStore'
 
 const HomeScreen = () => {
-    const { salary, setSalary, addExpense, getTotalExpense, getRemaining, expenses } = useExpenseStore();
+    const { salary, setSalary, addExpense, getTotalExpense, getRemaining, expenses,clearAll } = useExpenseStore();
 
     const [salaryInput, setSalaryInput] = useState("");
     const [title, setTitle] = useState("");
@@ -32,6 +32,8 @@ const HomeScreen = () => {
         setAmount("");
         setCategory("");
     }
+
+    
 
     const getCategoryEmoji = (cat: string): string => {
         const lower = cat.toLowerCase();
@@ -129,6 +131,9 @@ const HomeScreen = () => {
 
                 <TouchableOpacity style={styles.secondaryButton} onPress={handleAddExpense}>
                     <Text style={styles.buttonText}>Add Expense</Text>
+                </TouchableOpacity>
+                 <TouchableOpacity style={styles.secondaryButton} onPress={clearAll}>
+                    <Text style={styles.buttonText}>Clear All Expense</Text>
                 </TouchableOpacity>
             </View>
 
